@@ -1,0 +1,25 @@
+<!-- <odoo>
+    <!-- ROOT MENU -->
+    <menuitem
+        id="menu_library_root"
+        name="Thư viện"
+        sequence="10"
+    />
+
+    <!-- SUB MENU -->
+    <menuitem
+        id="menu_library_book"
+        name="Quản lý Sách"
+        parent="menu_library_root"
+        sequence="10"
+    />
+
+    <!-- MENU ITEM -->
+    <menuitem
+        id="menu_library_book_all"
+        name="Tất cả đầu sách"
+        parent="menu_library_book"
+        action="action_library_book"
+        sequence="10"
+    />
+</odoo> -->

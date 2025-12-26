@@ -1,0 +1,124 @@
+<odoo>
+    <!-- ================= ACTION ================= -->
+    <record id="action_library_book" model="ir.actions.act_window">
+        <field name="name">Tất cả đầu sách</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có sách nào trong thư viện
+            </p>
+        </field>
+    </record>
+
+    <!-- ================= TREE VIEW ================= -->
+    <record id="view_library_book_tree" model="ir.ui.view">
+        <field name="name">library.book.tree</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <tree
+                decoration-danger="state == 'borrowed'"
+                decoration-success="state == 'available'"
+                decoration-muted="state == 'lost'"
+            >
+                <field name="name"/>
+                <field name="isbn"/>
+                <field name="category_id"/>
+                <field name="author_ids" widget="many2many_tags"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ================= FORM VIEW ================= -->
+    <record id="view_library_book_form" model="ir.ui.view">
+        <field name="name">library.book.form</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <form>
+                <!-- HEADER -->
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+                <!-- BODY -->
+                <sheet>
+                    <h1>
+                        <field name="name"/>
+                    </h1>
+                    <h2>
+                        <field name="isbn"/>
+                    </h2>
+
+                    <!-- CONDITION -->
+                    <field name="condition" widget="priority"/>
+
+                    <!-- MAIN INFO -->
+                    <group col="2">
+                        <group>
+                            <field name="category_id"
+                                   options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="author_ids"
+                                   widget="many2many_tags"/>
+                        </group>
+                    </group>
+
+                    <!-- NOTEBOOK -->
+                    <notebook>
+                        <!-- TAB 1 -->
+                        <page string="Lịch sử mượn trả">
+                            <field name="loan_ids">
+                                <tree editable="bottom">
+                                    <field name="borrower_name"/>
+                                    <field name="borrow_date"/>
+                                    <field name="return_date"/>
+                                    <field name="is_returned"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <!-- TAB 2 - MẬT -->
+                        <page string="Thông tin Kho"
+                              groups="library_management.group_librarian">
+                            <field name="purchase_price"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================= SEARCH VIEW ================= -->
+    <record id="view_library_book_search" model="ir.ui.view">
+    <field name="name">library.book.search</field>
+    <field name="model">library.book</field>
+    <field name="arch" type="xml">
+        <search>
+            <!-- SEARCH -->
+            <field name="name"/>
+            <field name="isbn"/>
+
+            <!-- FILTER -->
+            <filter
+                name="filter_available"
+                string="Sách có sẵn"
+                domain="[('state','=','available')]"/>
+
+            <filter
+                name="filter_draft"
+                string="Sách mới nhập"
+                domain="[('state','=','draft')]"/>
+
+            <!-- GROUP BY -->
+            <group expand="0" string="Nhóm theo">
+                <filter
+                    name="group_by_category"
+                    string="Thể loại"
+                    context="{'group_by':'category_id'}"/>
+            </group>
+        </search>
+    </field>
+</record>
+</odoo>

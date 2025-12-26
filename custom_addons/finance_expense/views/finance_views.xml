@@ -1,0 +1,92 @@
+<odoo>
+
+    <!-- 1. TREE VIEW -->
+    <record id="view_finance_expense_tree" model="ir.ui.view">
+        <field name="name">finance.expense.tree</field>
+        <field name="model">finance.expense</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="is_paid"
+                  decoration-danger="not is_paid">
+                <field name="name"/>
+                <field name="expense_type"/>
+                <field name="expense_date"/>
+                <field name="amount" sum="Total Amount"/>
+                <field name="is_paid"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- 2. FORM VIEW -->
+    <record id="view_finance_expense_form" model="ir.ui.view">
+        <field name="name">finance.expense.form</field>
+        <field name="model">finance.expense</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <h1>
+                        <field name="name"/>
+                    </h1>
+
+                    <group col="2">
+                        <group>
+                            <field name="expense_type"/>
+                            <field name="expense_date"/>
+                        </group>
+                        <group>
+                            <field name="amount"/>
+                            <field name="is_paid"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Ghi chú duyệt chi">
+                            <field name="approval_note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 3. SEARCH VIEW (PHẢI Ở TRƯỚC ACTION) -->
+    <record id="view_finance_expense_search" model="ir.ui.view">
+        <field name="name">finance.expense.search</field>
+        <field name="model">finance.expense</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="Chưa thanh toán"
+                        domain="[('is_paid', '=', False)]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Theo trạng thái"
+                            context="{'group_by': 'is_paid'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- 4. ACTION (SAU KHI VIEW ĐÃ TỒN TẠI) -->
+    <record id="action_finance_expense" model="ir.actions.act_window">
+        <field name="name">Danh sách Chi tiêu</field>
+        <field name="res_model">finance.expense</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_finance_expense_search"/>
+    </record>
+
+    <!-- 5. MENU -->
+    <menuitem id="menu_finance_root"
+              name="Tài chính Số"
+              sequence="10"/>
+
+    <menuitem id="menu_finance_expense_manage"
+              name="Quản lý Chi tiêu"
+              parent="menu_finance_root"
+              sequence="10"/>
+
+    <menuitem id="menu_finance_expense_request"
+              name="Phiếu yêu cầu"
+              parent="menu_finance_expense_manage"
+              action="action_finance_expense"
+              sequence="10"/>
+
+</odoo>

@@ -1,0 +1,10 @@
+<odoo>
+    <data>
+        <record id="hr_rule" model="ir.rule">
+            <field name="name">Hr Rule</field>
+            <field name="model_id" ref="model_hr_candidate"/>
+            <field name="domain_force">[('create_uid', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('hr_recruitment.group_hr_recruiter'))]"/>
+        </record>
+    </data>
+</odoo>
